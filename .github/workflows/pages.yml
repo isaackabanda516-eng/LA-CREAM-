@@ -26,7 +26,8 @@ jobs:
       - name: Prepare website files
         run: |
           mkdir -p _site/images
-          cp index.html styles.css script.js robots.txt sitemap.xml _site/
+          cp index.html styles.css script.js robots.txt sitemap.xml FIREBASE_SETUP.md firestore.rules storage.rules _site/
+          cp admin.html firebase-config.js firebase-public.js firebase-admin.js _site/
           cp images/*.jpg _site/images/
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3

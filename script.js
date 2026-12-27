@@ -35,12 +35,12 @@ function closeCart() {
   overlay.classList.remove("open");
 }
 
-document.querySelectorAll(".quick-add").forEach((button) => {
-  button.addEventListener("click", () => {
-    cart.push({ name: button.dataset.name, price: Number(button.dataset.price) });
-    renderCart();
-    openCart();
-  });
+document.querySelector(".product-grid").addEventListener("click", (event) => {
+  const button = event.target.closest(".quick-add");
+  if (!button) return;
+  cart.push({ name: button.dataset.name, price: Number(button.dataset.price) });
+  renderCart();
+  openCart();
 });
 
 cartButton.addEventListener("click", openCart);

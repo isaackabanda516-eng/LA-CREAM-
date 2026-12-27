@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid == "PASTE_OWNER_AUTH_UID";
+    }
+
+    match /jerseys/{jerseyId} {
+      allow read: if true;
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly([
+          "name", "category", "price", "imageUrl", "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.category in ["pink", "cream", "burgundy", "green"]
+        && request.resource.data.price == 35000
+        && request.resource.data.imageUrl is string;
+      allow delete: if isOwner();
+    }
+  }
+}

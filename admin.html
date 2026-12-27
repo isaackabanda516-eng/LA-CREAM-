@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Owner sign in — LA CREAM</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-page">
+    <div class="announcement">LA CREAM · Owner product uploads</div>
+    <header class="header admin-header">
+      <a class="brand" href="index.html" aria-label="LA CREAM storefront"><span>LA</span><strong>CREAM</strong></a>
+      <a class="admin-back" href="index.html">← Back to jersey sets</a>
+    </header>
+    <main class="admin-main">
+      <p class="eyebrow">Private product management</p>
+      <h1>Jersey uploads</h1>
+      <p class="admin-intro">Sign in with the owner account to add a jersey set to the public storefront.</p>
+      <p id="setup-notice" class="setup-notice">Firebase isn't connected yet. Set up the Firebase project and owner UID using <code>FIREBASE_SETUP.md</code> before signing in.</p>
+      <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+      <form id="login-form" class="admin-form" hidden>
+        <label>Email address<input name="email" type="email" autocomplete="username" required /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <button id="sign-out" class="sign-out" type="button" hidden>Sign out</button>
+      <form id="product-form" class="admin-form" hidden>
+        <label>Jersey color
+          <select name="category" required>
+            <option value="pink">Pink / Navy</option>
+            <option value="cream">Cream / Navy</option>
+            <option value="burgundy">Burgundy / White</option>
+            <option value="green">Green / Cream</option>
+          </select>
+        </label>
+        <label>Product name<input name="name" type="text" maxlength="60" required /></label>
+        <label>Price<input type="text" value="UGX 35,000" readonly /></label>
+        <label>Jersey photo<input name="photo" type="file" accept="image/*" required /></label>
+        <button type="submit">Upload jersey set</button>
+      </form>
+    </main>
+    <script type="module" src="firebase-admin.js"></script>
+  </body>
+</html>
