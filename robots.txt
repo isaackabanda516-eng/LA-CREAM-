@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://isaackabanda516-eng.github.io/LA-CREAM-/sitemap.xml
