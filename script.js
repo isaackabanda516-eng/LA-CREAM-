@@ -5,6 +5,7 @@ const cartItems = document.querySelector(".cart-items");
 const cartCount = document.querySelector(".cart-count");
 const cartTotal = document.querySelector(".cart-total");
 const cartButton = document.querySelector(".cart-button");
+const money = (amount) => `UGX ${amount.toLocaleString("en-UG")}`;
 
 function renderCart() {
   cartCount.textContent = cart.length;
@@ -15,11 +16,11 @@ function renderCart() {
     cartItems.innerHTML = cart.map((item, index) => `
       <div class="cart-row">
         <div class="cart-thumb">LA CREAM</div>
-        <div><h3>${item.name}</h3><p>$${item.price}</p></div>
+        <div><h3>${item.name}</h3><p>${money(item.price)}</p></div>
         <button class="remove-item" type="button" data-index="${index}" aria-label="Remove ${item.name}">×</button>
       </div>`).join("");
   }
-  cartTotal.textContent = `$${cart.reduce((sum, item) => sum + item.price, 0)}`;
+  cartTotal.textContent = money(cart.reduce((sum, item) => sum + item.price, 0));
 }
 
 function openCart() {
@@ -55,15 +56,27 @@ cartItems.addEventListener("click", (event) => {
   renderCart();
 });
 
+let selectedCategory = "all";
+const searchInput = document.querySelector("#search-input");
+
+function filterProducts() {
+  const query = searchInput.value.trim().toLowerCase();
+  document.querySelectorAll(".product-card").forEach((card) => {
+    const matchesCategory = selectedCategory === "all" || card.dataset.category === selectedCategory;
+    const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
+    card.classList.toggle("hidden", !matchesCategory || !matchesSearch);
+  });
+}
+
 document.querySelectorAll(".filter").forEach((filter) => {
   filter.addEventListener("click", () => {
     document.querySelectorAll(".filter").forEach((item) => item.classList.remove("active"));
     filter.classList.add("active");
-    document.querySelectorAll(".product-card").forEach((card) => {
-      card.classList.toggle("hidden", filter.dataset.filter !== "all" && card.dataset.category !== filter.dataset.filter);
-    });
+    selectedCategory = filter.dataset.filter;
+    filterProducts();
   });
 });
+searchInput.addEventListener("input", filterProducts);
 
 const menuButton = document.querySelector(".menu-button");
 const nav = document.querySelector(".nav");
@@ -77,12 +90,9 @@ nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () =>
 }));
 
 const searchDialog = document.querySelector(".search-dialog");
-document.querySelector(".search-button").addEventListener("click", () => searchDialog.showModal());
 document.querySelector(".search-close").addEventListener("click", () => searchDialog.close());
-
-document.querySelector(".newsletter-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const input = event.currentTarget.querySelector("input");
-  input.value = "";
-  input.placeholder = "You're on the list";
+document.querySelector(".search-button").addEventListener("click", () => {
+  searchDialog.showModal();
+  searchInput.focus();
 });
+document.querySelector(".drawer-footer button").addEventListener("click", closeCart);

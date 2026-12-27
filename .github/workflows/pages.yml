@@ -25,8 +25,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Prepare website files
         run: |
-          mkdir _site
+          mkdir -p _site/images
           cp index.html styles.css script.js robots.txt sitemap.xml _site/
+          cp images/*.jpg _site/images/
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
